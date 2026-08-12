@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French with Cedric - Cause & Conséquence (B2-C1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1B3A5C',
+                        terracotta: '#D85A30',
+                        sage: '#8C9A8B',
+                        parchment: '#F7F3EC',
+                        darknavy: '#102338',
+                        gold: '#D4AF37'
+                    },
+                    fontFamily: {
+                        roman: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F7F3EC;
+            color: #102338;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .font-roman {
+            font-family: 'Cinzel', serif;
+        }
+        
+        .roman-border {
+            border: 2px solid #D85A30;
+            box-shadow: 0 4px 12px rgba(27, 58, 92, 0.15);
+        }
+
+        .flip-card {
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+        }
+        
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C9A8B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D85A30;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col justify-between selection:bg-terracotta selection:text-white">
+
+    <header class="bg-navy text-parchment shadow-lg border-b-4 border-terracotta sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Left Header: Branding & Level Badge -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-terracotta flex items-center justify-center text-white font-roman font-bold text-xl shadow">
+                        🏛️
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-roman text-xl sm:text-2xl font-bold tracking-wide text-white">French with Cedric</h1>
+                            <span class="bg-terracotta text-white font-mono text-xs font-bold px-2 py-0.5 rounded border border-orange-300">
+                                B2-C1
+                            </span>
+                        </div>
+                        <p class="text-xs text-sage font-medium italic">Je maîtrise la mise en relief de la cause et de la conséquence</p>
+                    </div>
+                </div>
+
+                <!-- Sound Toggle & Mobile Score -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button id="sound-btn-mobile" onclick="toggleSound()" class="p-2 rounded bg-darknavy text-parchment hover:bg-terracotta transition" title="Activer/Désactiver le son">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Header: Score Counter & Audio Controls -->
+            <div class="flex items-center gap-4 w-full md:w-auto justify-end">
+                <button id="sound-btn-desktop" onclick="toggleSound()" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-darknavy text-parchment hover:text-white hover:bg-terracotta transition text-xs font-semibold border border-sage/30">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">Son : ON</span>
+                </button>
+
+                <!-- Trophy Score Badge -->
+                <div class="bg-darknavy border-2 border-gold rounded-xl px-4 py-2 flex items-center gap-3 shadow-md">
+                    <span class="text-2xl animate-bounce-gentle">🏆</span>
+                    <div>
+                        <div class="text-[10px] uppercase font-bold tracking-wider text-sage">Score global</div>
+                        <div id="global-score" class="text-xl font-roman font-bold text-gold">0 PTS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 roman-border flex flex-col md:flex-row items-center gap-6 relative overflow-hidden bg-gradient-to-r from-parchment via-white to-parchment">
+            
+            <!-- Animated Avatar Image Container -->
+            <div class="relative flex-shrink-0 group">
+                <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-4 border-terracotta overflow-hidden shadow-xl bg-navy relative">
+                    <img id="cedric-avatar" src="ChatGPT Image Aug 12, 2026, 11_14_25 PM.png" onerror="this.src='https://placehold.co/200x200/1B3A5C/FFFFFF?text=Frenchus+le+Malin'" alt="Frenchus le Malin" class="w-full h-full object-cover object-top transition duration-300 group-hover:scale-105">
+                </div>
+                <div class="absolute -bottom-2 -right-2 bg-gold text-darknavy font-bold text-xs px-2.5 py-1 rounded-full border border-white shadow flex items-center gap-1">
+                    <span>👑</span> Guide
+                </div>
+            </div>
+
+            <!-- Cedric Speech Bubble -->
+            <div class="flex-1 text-center md:text-left">
+                <div class="inline-block bg-navy text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                    Message de ton hôte Frenchus le Malin
+                </div>
+                <h2 id="cedric-title" class="font-roman text-lg sm:text-xl font-bold text-navy mb-1">
+                    Bienvenue dans l'amphithéâtre de la langue française !
+                </h2>
+                <p id="cedric-feedback" class="text-sm sm:text-base text-darknavy/90 leading-relaxed font-medium">
+                    Salut ! Je suis Frenchus le Malin. Aujourd'hui, nous plongeons au cœur de la Rome antique pour transformer ta maîtrise du français. Es-tu prêt à relever le défi des gladiateurs ?
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 w-full">
+        <div class="flex flex-wrap border-b border-sage/40 gap-1 sm:gap-2 justify-center sm:justify-start">
+            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-terracotta text-white shadow-sm">
+                <span class="text-base">🎯</span> 1. Objectifs
+            </button>
+            <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-white/70 text-navy hover:bg-terracotta/20">
+                <span class="text-base">🧩</span> 2. Association
+            </button>
+            <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-white/70 text-navy hover:bg-terracotta/20">
+                <span class="text-base">⚖️</span> 3. Bon choix
+            </button>
+            <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-white/70 text-navy hover:bg-terracotta/20">
+                <span class="text-base">📦</span> 4. Relooking
+            </button>
+            <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-white/70 text-navy hover:bg-terracotta/20">
+                <span class="text-base">🗣️</span> 5. Rumeurs
+            </button>
+            <button onclick="switchTab(6)" id="tab-btn-6" class="tab-btn px-4 py-3 rounded-t-xl font-roman text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-white/70 text-navy hover:bg-terracotta/20">
+                <span class="text-base">📜</span> 6. Journalisme
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-6 flex-1 w-full">
+
+        <!-- ==================== TAB 1: OBJECTIFS ==================== -->
+        <section id="tab-content-1" class="tab-content bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-6 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">🏛️</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Contexte & Objectifs pédagogiques</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Découvre la structure de mise en relief ("Si..., c'est [connecteur]...")</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pedagogical Goals -->
+                <div class="bg-parchment p-5 rounded-xl border border-sage/30 space-y-4">
+                    <h3 class="font-roman font-bold text-navy text-lg flex items-center gap-2">
+                        <span>🎯</span> Tes objectifs de formation (Niveau B2-C1)
+                    </h3>
+                    <p class="text-sm text-darknavy leading-relaxed">
+                        En tant qu'étudiant allophone chevronné, tu vas apprendre à maîtriser la <strong class="text-terracotta">mise en relief de la cause et de la conséquence</strong> appliquée au thème captivant des gladiateurs de la Rome antique.
+                    </p>
+                    <div class="bg-white p-4 rounded-lg border border-terracotta/30 text-xs sm:text-sm space-y-2">
+                        <p class="font-bold text-navy">Formule clé de la mise en relief :</p>
+                        <p class="italic text-terracotta font-mono font-semibold">« Si + [Proproposition/Constat], c'est + [Connecteur] + [Cause/Conséquence] »</p>
+                        <p class="text-slate-600 text-xs">Exemple : <em>Si le gladiateur luttait dans l'arène, c'est parce qu'il recherchait la gloire.</em></p>
+                    </div>
+                </div>
+
+                <!-- Connectors Checklist -->
+                <div class="bg-navy/5 p-5 rounded-xl border border-navy/20 space-y-3">
+                    <h3 class="font-roman font-bold text-navy text-lg flex items-center gap-2">
+                        <span>📚</span> Connecteurs logiques à maîtriser
+                    </h3>
+                    <p class="text-xs text-darknavy">Voici les expressions que tu vas pratiquer au travers des 5 activités interactives :</p>
+                    
+                    <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• à cause de (+ nom)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• grâce à (+ nom)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• pour (+ inf / nom)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• pour que (+ subj)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• afin de (+ inf)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• afin que (+ subj)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• faute de (+ nom/inf)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• à force de (+ inf)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• sous prétexte de (+ inf)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• c'est du fait de (+ nom)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• puisque (+ indicatif)</span>
+                        <span class="bg-white px-2.5 py-1.5 rounded border border-sage/30 text-navy font-semibold">• alors (+ conséquence)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Challenge Banner -->
+            <div class="mt-8 bg-terracotta text-white p-5 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">⚔️</span>
+                    <div>
+                        <h4 class="font-roman font-bold text-lg">Prêt pour le premier combat linguistique ?</h4>
+                        <p class="text-xs text-white/90">Accumule un maximum de points et inscris ton nom au Panthéon des Champions !</p>
+                    </div>
+                </div>
+                <button onclick="switchTab(2)" class="px-6 py-3 bg-gold text-darknavy font-roman font-bold rounded-lg hover:bg-white transition shadow-md whitespace-nowrap">
+                    Commencer l'Association ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: ASSOCIATION ==================== -->
+        <section id="tab-content-2" class="tab-content hidden bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">🧩</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Jeu d'Association de Phrases</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Consigne : Associe chaque début de phrase (Colonne A) à sa fin logique (Colonne B) pour forming une mise en relief correcte et historiquement exacte.</p>
+                </div>
+            </div>
+
+            <div id="assoc-progress" class="mb-4 text-xs font-bold text-navy flex justify-between items-center bg-parchment p-2.5 rounded-lg border border-sage/30">
+                <span>Paires trouvées : <span id="assoc-count" class="text-terracotta">0</span> / 10</span>
+                <span>Propositions restantes : <span id="assoc-remaining" class="text-navy">10</span></span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Column A -->
+                <div class="space-y-3">
+                    <h3 class="font-roman font-bold text-navy text-center bg-navy/10 py-2 rounded-lg text-sm">
+                        Colonne A (Débuts de phrase - « Si... »)
+                    </h3>
+                    <div id="col-a-container" class="space-y-3 min-h-[300px]">
+                        <!-- Dynamic Cards A -->
+                    </div>
+                </div>
+
+                <!-- Column B -->
+                <div class="space-y-3">
+                    <h3 class="font-roman font-bold text-navy text-center bg-terracotta/10 py-2 rounded-lg text-sm">
+                        Colonne B (Fins de phrase - Mise en relief)
+                    </h3>
+                    <div id="col-b-container" class="space-y-3 min-h-[300px]">
+                        <!-- Dynamic Cards B -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="assoc-completed-msg" class="hidden mt-6 p-6 bg-green-100 border-2 border-green-500 rounded-xl text-center space-y-3">
+                <span class="text-4xl">🎉</span>
+                <h3 class="font-roman font-bold text-xl text-green-900">Bravo Gladiateur ! Toutes les paires sont complétées !</h3>
+                <p class="text-sm text-green-800">Tu as brillamment réussi l'épreuve d'association.</p>
+                <button onclick="switchTab(3)" class="px-6 py-2.5 bg-navy text-white font-roman font-bold rounded-lg hover:bg-terracotta transition">
+                    Passer au Jeu 3 : Bon Choix ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: BON CHOIX ==================== -->
+        <section id="tab-content-3" class="tab-content hidden bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">⚖️</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Jeu du Bon Choix</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Consigne : Complète les phrases de mise en relief avec le connecteur approprié.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Quiz Progress Bar -->
+                <div class="flex items-center justify-between text-xs font-bold text-navy">
+                    <span id="quiz-q-num">Question 1 / 10</span>
+                    <span id="quiz-score-num">Points gagnés : 0</span>
+                </div>
+                <div class="w-full bg-sage/20 h-2.5 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-terracotta h-full w-[10%] transition-all duration-300"></div>
+                </div>
+
+                <!-- Quiz Card Container -->
+                <div class="bg-parchment p-6 sm:p-8 rounded-2xl border-2 border-sage/40 space-y-6 shadow-inner">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">❓</span>
+                        <p id="quiz-question-text" class="text-base sm:text-lg font-semibold text-darknavy leading-relaxed">
+                            <!-- Question text dynamically injected -->
+                        </p>
+                    </div>
+
+                    <!-- 4 Option Buttons -->
+                    <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Option buttons injected dynamically -->
+                    </div>
+
+                    <!-- Explanation Box -->
+                    <div id="quiz-explanation" class="hidden p-4 rounded-xl text-xs sm:text-sm border leading-relaxed">
+                        <!-- Explanation text injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center">
+                    <button id="quiz-prev-btn" onclick="prevQuizQuestion()" class="px-4 py-2 bg-navy/10 text-navy font-bold rounded-lg text-xs hover:bg-navy/20 transition disabled:opacity-40" disabled>
+                        ⬅️ Question précédente
+                    </button>
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="px-5 py-2.5 bg-navy text-white font-bold rounded-lg text-xs hover:bg-terracotta transition shadow">
+                        Question suivante ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: RELOOKING ==================== -->
+        <section id="tab-content-4" class="tab-content hidden bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">📦</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Activité Relooking (Flashcards Romaines)</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Consigne : Transforme la phrase simple en une phrase de mise en relief commençant par « Si... ». Utilise le connecteur indiqué entre parenthèses.</p>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-6">
+                <!-- Box / Chest Interactive Container -->
+                <div id="chest-box" onclick="openChest()" class="cursor-pointer bg-gradient-to-b from-navy to-darknavy p-8 rounded-2xl text-center text-white border-4 border-gold shadow-2xl hover:scale-[1.02] transition duration-300">
+                    <div class="text-6xl mb-3 animate-bounce-gentle" id="chest-icon">🎁</div>
+                    <h3 class="font-roman font-bold text-xl text-gold">Coffre aux Trésors de la Grammaire</h3>
+                    <p class="text-xs text-parchment/80 mt-1">Clique sur le coffre pour tirer la carte n°<span id="relooking-card-num">1</span> !</p>
+                </div>
+
+                <!-- Flashcard Revealed Container -->
+                <div id="flashcard-container" class="hidden">
+                    <div id="card-element" class="flip-card w-full h-80 cursor-pointer">
+                        <div class="flip-card-inner relative w-full h-full rounded-2xl shadow-xl transition-all duration-500">
+                            <!-- Recto (Front) -->
+                            <div class="flip-card-front absolute w-full h-full rounded-2xl bg-parchment border-4 border-terracotta p-6 flex flex-col justify-between text-darknavy">
+                                <div class="flex justify-between items-center text-xs font-bold text-terracotta">
+                                    <span>RECTO - Phrase d'origine</span>
+                                    <span>Clique pour retourner 🔄</span>
+                                </div>
+                                <div class="my-auto text-center space-y-3">
+                                    <p id="card-original-text" class="text-base sm:text-lg font-bold text-navy">
+                                        <!-- Original text -->
+                                    </p>
+                                    <span id="card-hint-text" class="inline-block px-3 py-1 bg-terracotta/10 text-terracotta rounded-full font-mono text-xs font-semibold">
+                                        <!-- Target connector -->
+                                    </span>
+                                </div>
+                                <div class="text-center text-xs text-sage italic">Formule ta transformation mentale puis retourne la carte !</div>
+                            </div>
+
+                            <!-- Verso (Back) -->
+                            <div class="flip-card-back absolute w-full h-full rounded-2xl bg-navy border-4 border-gold p-6 flex flex-col justify-between text-white">
+                                <div class="flex justify-between items-center text-xs font-bold text-gold">
+                                    <span>VERSO - Solution officielle</span>
+                                    <span>Résultat ✨</span>
+                                </div>
+                                <div class="my-auto text-center space-y-3">
+                                    <p id="card-solution-text" class="text-base sm:text-lg font-bold text-gold leading-relaxed">
+                                        <!-- Solution text -->
+                                    </p>
+                                </div>
+                                <div class="text-center text-xs text-sage">Compare avec ta réponse personnelle !</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Self-Evaluation Controls -->
+                    <div id="relooking-eval-btns" class="mt-6 flex justify-center gap-4 hidden">
+                        <button onclick="evaluateRelooking(false)" class="px-6 py-3 bg-red-600 text-white font-bold rounded-xl text-xs sm:text-sm hover:bg-red-700 transition shadow">
+                            ❌ À revoir (0 pt)
+                        </button>
+                        <button onclick="evaluateRelooking(true)" class="px-6 py-3 bg-green-600 text-white font-bold rounded-xl text-xs sm:text-sm hover:bg-green-700 transition shadow">
+                            ✅ J'ai réussi ! (+10 pts)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: RUMEURS ==================== -->
+        <section id="tab-content-5" class="tab-content hidden bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">🗣️</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Chasse aux Rumeurs & Idées Reçues</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Consigne : Pour chaque affirmation fausse sur la gladiature, rédiges une rectification en utilisant la structure de mise en relief imposée entre parenthèses.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Myth Card -->
+                <div class="bg-parchment border-2 border-terracotta p-6 rounded-2xl shadow-sm space-y-4">
+                    <div class="flex items-center justify-between text-xs font-bold text-terracotta">
+                        <span>Rumeur / Mythe n°<span id="rumor-index">1</span> sur 10</span>
+                        <span id="rumor-points-badge" class="bg-terracotta text-white px-2.5 py-0.5 rounded-full">10 PTS en jeu</span>
+                    </div>
+
+                    <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                        <h4 class="font-roman font-bold text-red-900 text-sm mb-1">❌ Le Mythe historique :</h4>
+                        <p id="rumor-myth-text" class="text-sm sm:text-base text-red-800 italic">
+                            <!-- Myth text -->
+                        </p>
+                    </div>
+
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                        <h4 class="font-roman font-bold text-navy text-sm mb-1">✍️ Structure imposée :</h4>
+                        <p id="rumor-constraint-text" class="text-xs sm:text-sm text-navy font-mono">
+                            <!-- Constraint text -->
+                        </p>
+                    </div>
+
+                    <!-- Interactive User Input or Self Check -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-darknavy">Saisis ou réfléchis à ta phrase de rectification :</label>
+                        <textarea id="rumor-user-input" rows="2" class="w-full p-3 rounded-xl border border-sage/40 text-sm focus:ring-2 focus:ring-terracotta focus:outline-none" placeholder="Ex: Si certains étaient esclaves..."></textarea>
+                        
+                        <button id="rumor-reveal-btn" onclick="revealRumorSolution()" class="w-full py-3 bg-navy text-white font-roman font-bold rounded-xl text-xs sm:text-sm hover:bg-terracotta transition shadow">
+                            🔍 Afficher la correction officielle
+                        </button>
+                    </div>
+
+                    <!-- Corrective Explanation Reveal -->
+                    <div id="rumor-solution-box" class="hidden p-4 rounded-xl bg-green-50 border-2 border-green-500 space-y-3">
+                        <h4 class="font-roman font-bold text-green-900 text-sm">✅ Rectification exacte de Frenchus le Malin :</h4>
+                        <p id="rumor-solution-text" class="text-sm font-semibold text-green-800 leading-relaxed">
+                            <!-- Official response -->
+                        </p>
+
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-green-200">
+                            <span class="text-xs text-green-800 font-medium">As-tu formulé la phrase correctement ?</span>
+                            <div class="flex gap-2 w-full sm:w-auto">
+                                <button onclick="scoreRumor(false)" class="flex-1 sm:flex-none px-4 py-2 bg-red-500 text-white font-bold rounded-lg text-xs hover:bg-red-600">Non (0 pt)</button>
+                                <button onclick="scoreRumor(true)" class="flex-1 sm:flex-none px-4 py-2 bg-green-600 text-white font-bold rounded-lg text-xs hover:bg-green-700">Oui (+10 pts)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: JOURNALISME ==================== -->
+        <section id="tab-content-6" class="tab-content hidden bg-white p-6 sm:p-8 rounded-2xl roman-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4 border-b border-sage/20 pb-4">
+                <div class="p-3 bg-terracotta/10 text-terracotta rounded-xl text-2xl">📜</div>
+                <div>
+                    <h2 class="font-roman text-xl sm:text-2xl font-bold text-navy">Interview Historique : Le Journaliste & L'Expert</h2>
+                    <p class="text-xs sm:text-sm text-sage font-medium">Consigne : Tu es un historien expert de la Rome antique. Réponds aux questions du journaliste en formulant une phrase complète avec la structure imposée.</p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Scroll Paper Frame -->
+                <div class="bg-[#F4EAD3] p-6 sm:p-8 rounded-2xl border-4 border-[#C8B082] shadow-xl relative overflow-hidden">
+                    <div class="absolute top-2 right-4 text-3xl opacity-30">🪶</div>
+
+                    <!-- Interview Question -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-[#C8B082]/60 pb-3">
+                            <span class="font-roman font-bold text-navy text-xs sm:text-sm">Question n°<span id="journal-q-num">1</span> / 10</span>
+                            <span class="text-xs font-mono font-bold text-terracotta">Niveau B2-C1</span>
+                        </div>
+
+                        <div class="bg-white/80 p-4 rounded-xl border border-[#C8B082] space-y-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">🎙️ Le Journaliste :</span>
+                            <p id="journal-question-text" class="text-sm sm:text-base font-serif italic text-darknavy">
+                                <!-- Journalist question -->
+                            </p>
+                        </div>
+
+                        <div class="bg-navy/5 p-4 rounded-xl border border-navy/10 space-y-1">
+                            <span class="text-xs font-bold text-navy">💡 Structure imposée pour l'Historien :</span>
+                            <p id="journal-prompt-text" class="text-xs font-mono font-bold text-terracotta">
+                                <!-- Prompt hint -->
+                            </p>
+                        </div>
+
+                        <!-- Typing Quill / Scroll Output -->
+                        <div class="space-y-3">
+                            <button id="journal-reveal-btn" onclick="revealHistorianAnswer()" class="w-full py-3 bg-terracotta text-white font-roman font-bold rounded-xl text-xs sm:text-sm hover:bg-navy transition shadow">
+                                🪶 Faire écrire la réponse par la plume d'archéologue
+                            </button>
+                        </div>
+
+                        <!-- Revealed Historian Answer -->
+                        <div id="journal-answer-box" class="hidden p-5 rounded-xl bg-white border-2 border-gold space-y-4 shadow-sm">
+                            <div class="flex items-center gap-2 text-xs font-bold text-gold">
+                                <span>🏛️ Réponse complète de l'historien Frenchus le Malin :</span>
+                            </div>
+                            <p id="journal-answer-text" class="text-sm sm:text-base font-serif text-navy leading-relaxed font-semibold">
+                                <!-- Historian answer -->
+                            </p>
+
+                            <div class="pt-3 border-t border-sage/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <span class="text-xs text-darknavy font-medium">As-tu réussi cette formulation ?</span>
+                                <div class="flex gap-2 w-full sm:w-auto">
+                                    <button onclick="scoreJournalism(false)" class="flex-1 sm:flex-none px-4 py-2 bg-slate-400 text-white font-bold rounded-lg text-xs hover:bg-slate-500">Pas tout à fait (0 pt)</button>
+                                    <button onclick="scoreJournalism(true)" class="flex-1 sm:flex-none px-4 py-2 bg-gold text-darknavy font-bold rounded-lg text-xs hover:bg-yellow-400">Parfait ! (+10 pts)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL SCORE & LEADERBOARD MODAL ==================== -->
+        <div id="leaderboard-modal" class="hidden fixed inset-0 bg-darknavy/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 roman-border shadow-2xl space-y-6 text-center relative max-h-[90vh] overflow-y-auto">
+                <div class="text-5xl">👑</div>
+                <h3 class="font-roman text-2xl font-bold text-navy">Panthéon des Gladiateurs Linguistiques</h3>
+                <p class="text-xs sm:text-sm text-sage">Félicitations pour ton parcours linguistique ! Entre ton prénom pour enregistrer ton score dans la Légion Romaine.</p>
+
+                <div class="bg-parchment p-4 rounded-xl border border-gold text-center space-y-2">
+                    <span class="text-xs uppercase font-bold text-terracotta">Ton score final</span>
+                    <div id="final-modal-score" class="text-3xl font-roman font-bold text-navy">0 PTS</div>
+                </div>
+
+                <div class="space-y-3">
+                    <input type="text" id="player-name-input" placeholder="Entre ton prénom (ex: Marcus, Camille...)" class="w-full p-3 rounded-xl border border-sage/40 text-center font-bold text-darknavy focus:ring-2 focus:ring-terracotta focus:outline-none">
+                    <button onclick="saveScore()" class="w-full py-3 bg-terracotta text-white font-roman font-bold rounded-xl text-sm hover:bg-navy transition shadow">
+                        Enregistrer mon score 🏛️
+                    </button>
+                </div>
+
+                <!-- High Scores Table -->
+                <div class="space-y-2 text-left">
+                    <h4 class="font-roman font-bold text-navy text-xs uppercase tracking-wider">Classement des Élèves :</h4>
+                    <div id="scores-table-container" class="bg-parchment rounded-xl p-3 border border-sage/30 max-h-40 overflow-y-auto text-xs space-y-1.5">
+                        <!-- Dynamic scores -->
+                    </div>
+                </div>
+
+                <button onclick="closeLeaderboardModal()" class="text-xs text-sage font-bold hover:underline">Fermer la fenêtre</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-darknavy text-parchment py-4 border-t-2 border-terracotta mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs gap-2">
+            <p>© French with Cédric - Tous droits réservés.</p>
+            <p class="text-sage">Activité pour allophone - B2-C1</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ==================== GLOBAL STATE & SOUND ENGINE ==================== */
+        let globalScore = 0;
+        let isSoundEnabled = true;
+
+        // Web Audio API Audio Synthesizer
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const btnDesktopText = document.getElementById('sound-text');
+            const btnDesktopIcon = document.getElementById('sound-icon');
+            if (isSoundEnabled) {
+                btnDesktopText.innerText = 'Son : ON';
+                btnDesktopIcon.innerText = '🔊';
+            } else {
+                btnDesktopText.innerText = 'Son : OFF';
+                btnDesktopIcon.innerText = '🔇';
+            }
+        }
+
+        // Play applause and celebration sound
+        function playSuccessSound() {
+            if (!isSoundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                // Pleasant major chord chime
+                const freqs = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                freqs.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.6);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.08);
+                    osc.stop(audioCtx.currentTime + idx * 0.08 + 0.6);
+                });
+
+                // Simulated applause sound via noise buffer
+                const bufferSize = audioCtx.sampleRate * 0.8;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+                noise.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+                noise.start(audioCtx.currentTime + 0.1);
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        // Play error beep sound
+        function playErrorSound() {
+            if (!isSoundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function updateGlobalScore(points, feedbackMsg, isSuccess = true) {
+            globalScore += points;
+            if (globalScore < 0) globalScore = 0;
+            document.getElementById('global-score').innerText = `${globalScore} PTS`;
+            
+            // Cedric Feedback Update
+            const feedbackEl = document.getElementById('cedric-feedback');
+            feedbackEl.innerText = feedbackMsg;
+
+            if (isSuccess && points > 0) {
+                playSuccessSound();
+            } else if (!isSuccess) {
+                playErrorSound();
+            }
+        }
+
+        /* ==================== TAB NAVIGATION ==================== */
+        function switchTab(tabNum) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-terracotta', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white/70', 'text-navy');
+            });
+
+            document.getElementById(`tab-content-${tabNum}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabNum}`);
+            activeBtn.classList.remove('bg-white/70', 'text-navy');
+            activeBtn.classList.add('bg-terracotta', 'text-white', 'shadow-sm');
+
+            // Mascot messages depending on tab
+            const titles = [
+                "",
+                "🎯 Objectifs & Contexte",
+                "🧩 Jeu d'Association : Retrouve les paires !",
+                "⚖️ Jeu du Bon Choix : Sélectionne le bon connecteur !",
+                "📦 Jeu Relooking : Ouvre les coffres aux flashcards !",
+                "🗣️ Chasse aux Rumeurs : Rétablis la vérité historique !",
+                "📜 Le Journaliste & L'Expert : Réponds à l'interview !"
+            ];
+            const messages = [
+                "",
+                "Prends connaissance des objectifs. Révise les connecteurs de cause et de conséquence avant de te lancer dans l'arène !",
+                "Relie le début de phrase (Colonne A) avec sa suite logique (Colonne B). Choisis bien pour faire disparaître les cartes !",
+                "Analyse la structure grammaticale qui suit le trou (subjonctif, infinitif, nom) pour choisir le parfait connecteur !",
+                "Ouvre le coffre, formule la transformation dans ta tête, puis vérifie au verso pour marquer des points.",
+                "Révèle les mensonges sur les gladiateurs ! Utilise la mise en relief « Si..., c'est... » pour rétablir les faits.",
+                "Tu es l'historien expert de Rome ! Réponds au journaliste avec les structures imposées pour briller !"
+            ];
+
+            document.getElementById('cedric-title').innerText = titles[tabNum];
+            document.getElementById('cedric-feedback').innerText = messages[tabNum];
+        }
+
+        /* ==================== TAB 2: ASSOCIATION LOGIC ==================== */
+        const assocPairs = [
+            { id: 1, a: "Si le gladiateur combattait dans l'arène,", b: "c'est parce qu'il était un professionnel du spectacle." },
+            { id: 2, a: "Si les historiens révisent le mythe du pouce vers le bas,", b: "c'est à cause d'une peinture du XIXe siècle de Jean-Léon Gérôme." },
+            { id: 3, a: "Si le laniste prenait grand soin de ses combattants,", b: "c'est afin de protéger un investissement financier important." },
+            { id: 4, a: "Si certains hommes libres devenaient volontaires,", b: "c'est dans le but de changer de condition sociale et devenir célèbres." },
+            { id: 5, a: "Si la foule criait au Colisée,", b: "alors l'enthousiasme atteignait son paroxysme devant les venationes." },
+            { id: 6, a: "Si l'empereur offrait la grâce (missio) à un vaincu,", b: "c'est à force de voir la bravoure et la technique du combattant." },
+            { id: 7, a: "Si l'on variait le style d'armement des armaturae,", b: "c'est afin que les affrontements soient variés et spectaculaires." },
+            { id: 8, a: "Si quelques combattants succombaient parfois,", b: "c'est faute de soins médicaux adaptés après une blessure grave." },
+            { id: 9, a: "Si les jeux étaient financés par les sénateurs,", b: "c'est sous prétexte de célébrer des victoires tout en distrayant le peuple." },
+            { id: 10, a: "Si des gladiateurs libérés (rudis) revenaient se battre,", b: "c'est pour s'assurer une gloire personnelle ou d'immenses sommes d'argent." }
+        ];
+
+        let assocRemaining = [...assocPairs];
+        let selectedA = null;
+        let selectedB = null;
+        let assocSolvedCount = 0;
+
+        function renderAssocCards() {
+            const containerA = document.getElementById('col-a-container');
+            const containerB = document.getElementById('col-b-container');
+            containerA.innerHTML = '';
+            containerB.innerHTML = '';
+
+            // Take up to 4 pairs currently displayed
+            const currentSubset = assocRemaining.slice(0, 4);
+            
+            // Shuffle A and B independently for display
+            const shuffledA = [...currentSubset].sort(() => Math.random() - 0.5);
+            const shuffledB = [...currentSubset].sort(() => Math.random() - 0.5);
+
+            shuffledA.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `assoc-btn-a w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition shadow-sm ${selectedA === item.id ? 'border-terracotta bg-terracotta/10 text-terracotta font-bold' : 'border-sage/40 bg-white hover:border-terracotta text-navy'}`;
+                btn.innerText = item.a;
+                btn.onclick = () => selectAssocA(item.id);
+                containerA.appendChild(btn);
+            });
+
+            shuffledB.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `assoc-btn-b w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition shadow-sm ${selectedB === item.id ? 'border-terracotta bg-terracotta/10 text-terracotta font-bold' : 'border-sage/40 bg-white hover:border-terracotta text-navy'}`;
+                btn.innerText = item.b;
+                btn.onclick = () => selectAssocB(item.id);
+                containerB.appendChild(btn);
+            });
+
+            document.getElementById('assoc-count').innerText = assocSolvedCount;
+            document.getElementById('assoc-remaining').innerText = assocRemaining.length;
+        }
+
+        function selectAssocA(id) {
+            selectedA = id;
+            renderAssocCards();
+            checkAssocMatch();
+        }
+
+        function selectAssocB(id) {
+            selectedB = id;
+            renderAssocCards();
+            checkAssocMatch();
+        }
+
+        function checkAssocMatch() {
+            if (selectedA !== null && selectedB !== null) {
+                if (selectedA === selectedB) {
+                    // Success Match
+                    assocSolvedCount++;
+                    assocRemaining = assocRemaining.filter(p => p.id !== selectedA);
+                    selectedA = null;
+                    selectedB = null;
+
+                    updateGlobalScore(10, "Excellente association ! Bravo, tu as formé une phrase historiquement et grammaticalement parfaite !", true);
+
+                    if (assocRemaining.length === 0) {
+                        document.getElementById('assoc-completed-msg').classList.remove('hidden');
+                        document.getElementById('col-a-container').innerHTML = '';
+                        document.getElementById('col-b-container').innerHTML = '';
+                    } else {
+                        renderAssocCards();
+                    }
+                } else {
+                    // Incorrect Match
+                    updateGlobalScore(0, "Aïe ! Ces deux parties de phrase ne s'associent pas logiquement. Réessaie !", false);
+                    selectedA = null;
+                    selectedB = null;
+                    setTimeout(renderAssocCards, 800);
+                }
+            }
+        }
+
+        /* ==================== TAB 3: BON CHOIX LOGIC ==================== */
+        const quizQuestions = [
+            {
+                q: "1) Si beaucoup de gens pensent que tous les gladiateurs mouraient jeunes, c'est ________________ clichés véhiculés par le cinéma.",
+                options: ["à cause des", "grâce à", "afin de", "faute de"],
+                correct: 0,
+                exp: "Correction : « ...c'est à cause des clichés véhiculés par le cinéma. » (Cause négative ou neutre suivie d'un groupe nominal)."
+            },
+            {
+                q: "2) Si le gladiateur a réussi à désarmer son adversaire, c'est ________________ son entraînement quotidien et rigoureux au ludi.",
+                options: ["grâce à", "à cause de", "pour que", "sous prétexte de"],
+                correct: 0,
+                exp: "Correction : « ...c'est grâce à son entraînement... » (Cause bénéfique/positive suivie d'un nom)."
+            },
+            {
+                q: "3) Si l'empereur distribuait du pain et organisait des jeux, c'est ________________ garder le contrôle politique sur la population.",
+                options: ["dans le but de", "à cause de", "faute de", "alors"],
+                correct: 0,
+                exp: "Correction : « ...c'est dans le but de garder... » (Expression du but suivie d'un verbe à l'infinitif)."
+            },
+            {
+                q: "4) Si le ludi dépensait une fortune en médecins, c'est ________________ les athlètes soient rapidement soignés et opérationnels.",
+                options: ["afin que", "afin de", "à cause de", "grâce à"],
+                correct: 0,
+                exp: "Correction : « ...c'est afin que les athlètes soient... » (« Afin que » requiert l'usage du Subjonctif : soient)."
+            },
+            {
+                q: "5) Si un gladiateur ne pouvait plus combattre, c'est ________________ préparation physique suffisante ou en raison d'une blessure.",
+                options: ["faute de", "grâce à", "pour que", "sous prétexte de"],
+                correct: 0,
+                exp: "Correction : « ...c'est faute de préparation... » (« Faute de » exprime le manque ou l'absence d'un élément)."
+            },
+            {
+                q: "6) Si le prisonnier de guerre a fini par maîtriser le Gladius, c'est ________________ répéter sans cesse les mêmes mouvements.",
+                options: ["à force de", "à cause de", "pour que", "afin de"],
+                correct: 0,
+                exp: "Correction : « ...c'est à force de répéter... » (« À force de » exprime une cause répétitive/l'intensité de l'action)."
+            },
+            {
+                q: "7) Si certains politiciens organisaient des combats privés, c'est ________________ montrer leur générosité tout en étalant leur richesse.",
+                options: ["sous prétexte de", "grâce à", "pour que", "alors"],
+                correct: 0,
+                exp: "Correction : « ...c'est sous prétexte de montrer... » (Exprime une fausse raison donnée pour justifier l'action)."
+            },
+            {
+                q: "8) Si les arènes étaient si populaires, c'est ________________ le spectacle offrait une théâtralisation impressionnante.",
+                options: ["parce que", "grâce à", "faute de", "pour"],
+                correct: 0,
+                exp: "Correction : « ...c'est parce que le spectacle offrait... » (« Parce que » introduit une proposition subordonnée au mode indicatif)."
+            },
+            {
+                q: "9) Si le laniste achetait de la meilleure nourriture, c'est ________________ fortifier ses hommes avant le grand spectacle.",
+                options: ["afin de", "afin que", "à cause de", "alors"],
+                correct: 0,
+                exp: "Correction : « ...c'est afin de fortifier... » (« Afin de » est suivi d'un verbe à l'infinitif pour exprimer le but)."
+            },
+            {
+                q: "10) Si la réputation d'un combattant s'effondrait parfois, c'est ________________ victoires significatives sur le sable.",
+                options: ["faute de", "grâce à", "pour que", "sous prétexte de"],
+                correct: 0,
+                exp: "Correction : « ...c'est faute de victoires... » (« Faute de » exprime le manque de victoires)."
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function renderQuizQuestion() {
+            const qData = quizQuestions[quizIndex];
+            document.getElementById('quiz-q-num').innerText = `Question ${quizIndex + 1} / 10`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / 10) * 100}%`;
+            document.getElementById('quiz-question-text').innerText = qData.q;
+            
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            document.getElementById('quiz-explanation').classList.add('hidden');
+
+            // Shuffle options for interactivity
+            const optionsShuffled = qData.options.map((opt, idx) => ({ opt, originalIndex: idx }))
+                                            .sort(() => Math.random() - 0.5);
+
+            optionsShuffled.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn p-4 rounded-xl border-2 border-sage/40 bg-white text-navy text-sm font-semibold hover:border-terracotta hover:bg-terracotta/10 transition text-left shadow-sm";
+                btn.innerText = item.opt;
+                btn.onclick = () => checkQuizAnswer(item.originalIndex, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-prev-btn').disabled = quizIndex === 0;
+        }
+
+        function checkQuizAnswer(selectedIdx, clickedBtn) {
+            const qData = quizQuestions[quizIndex];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.remove('hidden');
+
+            if (selectedIdx === qData.correct) {
+                clickedBtn.classList.remove('bg-white', 'border-sage/40');
+                clickedBtn.classList.add('bg-green-100', 'border-green-500', 'text-green-900', 'font-bold');
+                expBox.className = "p-4 rounded-xl text-xs sm:text-sm border leading-relaxed bg-green-50 border-green-400 text-green-900";
+                expBox.innerText = "✨ " + qData.exp;
+                
+                quizScore += 10;
+                document.getElementById('quiz-score-num').innerText = `Points gagnés : ${quizScore}`;
+                updateGlobalScore(10, "Bravo ! Tu as repéré le bon connecteur logique !", true);
+            } else {
+                clickedBtn.classList.remove('bg-white', 'border-sage/40');
+                clickedBtn.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                expBox.className = "p-4 rounded-xl text-xs sm:text-sm border leading-relaxed bg-red-50 border-red-400 text-red-900";
+                expBox.innerText = "❌ Incorrect. " + qData.exp;
+                updateGlobalScore(0, "Ce connecteur ne convient pas à la structure syntaxique. Regarde la correction !", false);
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                updateGlobalScore(0, "Félicitations, tu as terminé toutes les questions du Bon Choix !", true);
+                switchTab(4);
+            }
+        }
+
+        function prevQuizQuestion() {
+            if (quizIndex > 0) {
+                quizIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        /* ==================== TAB 4: RELOOKING FLASHCARDS ==================== */
+        const relookingCards = [
+            {
+                orig: "Les gladiateurs s'entraînaient avec des armes en bois pour éviter les blessures graves.",
+                hint: "(Mise en relief avec « afin que » + subjonctif)",
+                solution: "Si les gladiateurs s'entraînaient avec des armes en bois, c'est afin que les blessures graves soient évitées."
+            },
+            {
+                orig: "Le public appréciait le rétiaire en raison de sa rapidité et de sa légèreté.",
+                hint: "(Mise en relief avec « grâce à »)",
+                solution: "Si le public appréciait le rétiaire, c'est grâce à sa rapidité et sa légèreté."
+            },
+            {
+                orig: "Le gladiateur a obtenu le rudis puisqu'il a montré une bravoure exceptionnelle.",
+                hint: "(Mise en relief avec « parce que »)",
+                solution: "Si le gladiateur a obtenu le rudis, c'est parce qu'il a montré une bravoure exceptionnelle."
+            },
+            {
+                orig: "L'empereur finançait de grands jeux pour s'attirer la ferveur populaire.",
+                hint: "(Mise en relief avec « afin de »)",
+                solution: "Si l'empereur finançait de grands jeux, c'est afin de s'attirer la ferveur populaire."
+            },
+            {
+                orig: "Un combattant a perdu le duel parce qu'il manquait de technique et d'expérience.",
+                hint: "(Mise en relief avec « faute de » + nom)",
+                solution: "Si un combattant a perdu le duel, c'est faute de technique et d'expérience."
+            },
+            {
+                orig: "La réputation des gladiateurs s'est dégradée à cause des préjugés des auteurs chrétiens.",
+                hint: "(Mise en relief avec « à cause de »)",
+                solution: "Si la réputation des gladiateurs s'est dégradée, c'est à cause des préjugés des auteurs chrétiens."
+            },
+            {
+                orig: "On organisait des venationes dans le but de montrer la domination de Rome sur la nature.",
+                hint: "(Mise en relief avec « dans le but de »)",
+                solution: "Si l'on organisait des venationes, c'est dans le but de montrer la domination de Rome sur la nature."
+            },
+            {
+                orig: "Le combattant s'est effondré à force de supporter la chaleur et le poids du casque.",
+                hint: "(Mise en relief avec « à force de »)",
+                solution: "Si le combattant s'est effondré, c'est à force de supporter la chaleur et le poids du casque."
+            },
+            {
+                orig: "L'empereur finançait le Colisée ; c'est pour cela qu'il était vénéré par la plèbe.",
+                hint: "(Mise en relief avec « c'est pour cela que »)",
+                solution: "Si l'empereur finançait le Colisée, c'est pour cela qu'il était vénéré par la plèbe."
+            },
+            {
+                orig: "Le laniste achetait de nouveaux esclaves puisque le spectacle demandait des effectifs constants.",
+                hint: "(Mise en relief avec « puisque »)",
+                solution: "Si le laniste achetait de nouveaux esclaves, c'est puisque le spectacle demandait des effectifs constants."
+            }
+        ];
+
+        let relookingIndex = 0;
+        let isCardFlipped = false;
+
+        function openChest() {
+            document.getElementById('chest-box').classList.add('hidden');
+            document.getElementById('flashcard-container').classList.remove('hidden');
+            loadRelookingCard();
+        }
+
+        function loadRelookingCard() {
+            const data = relookingCards[relookingIndex];
+            document.getElementById('card-original-text').innerText = `« ${data.orig} »`;
+            document.getElementById('card-hint-text').innerText = data.hint;
+            document.getElementById('card-solution-text').innerText = data.solution;
+            document.getElementById('relooking-card-num').innerText = relookingIndex + 1;
+
+            const cardEl = document.getElementById('card-element');
+            cardEl.classList.remove('flipped');
+            isCardFlipped = false;
+
+            document.getElementById('relooking-eval-btns').classList.add('hidden');
+
+            cardEl.onclick = () => {
+                cardEl.classList.toggle('flipped');
+                isCardFlipped = !isCardFlipped;
+                if (isCardFlipped) {
+                    document.getElementById('relooking-eval-btns').classList.remove('hidden');
+                }
+            };
+        }
+
+        function evaluateRelooking(success) {
+            if (success) {
+                updateGlobalScore(10, "Bravo pour cette belle transformation syntaxique !", true);
+            } else {
+                updateGlobalScore(0, "N'hésite pas à réviser la structure et retenter !", false);
+            }
+
+            if (relookingIndex < relookingCards.length - 1) {
+                relookingIndex++;
+                loadRelookingCard();
+            } else {
+                updateGlobalScore(0, "Super ! Tu as terminé toutes les cartes Relooking !", true);
+                switchTab(5);
+            }
+        }
+
+        /* ==================== TAB 5: RUMEURS LOGIC ==================== */
+        const rumorData = [
+            {
+                myth: "Tous les gladiateurs étaient des esclaves forcés de se battre jusqu'à la mort.",
+                constraint: "(Rectifie avec : Si certains étaient esclaves, d'autres devenaient volontaires... / c'est afin de...)",
+                solution: "Si certains étaient esclaves, d'autres devenaient volontaires libres, c'est afin d'obtenir la gloire et l'argent."
+            },
+            {
+                myth: "L'empereur condamnait à mort presque tous les perdants en baissant le pouce.",
+                constraint: "(Rectifie avec : Si la grâce était souvent accordée au vaincu... / c'est parce que...)",
+                solution: "Si la grâce était souvent accordée au vaincu courageux, c'est parce que sa valeur financière était trop élevée pour être gâchée."
+            },
+            {
+                myth: "Les gladiateurs se battaient de manière anarchique sans aucune règle.",
+                constraint: "(Rectifie avec : Si les combats étaient très réglementés... / c'est afin que...)",
+                solution: "Si les combats étaient très réglementés par un arbitre, c'est afin que l'affrontement soit équitable et technique."
+            },
+            {
+                myth: "Les gladiateurs étaient considérés comme de simples bouchers méprisés par la population.",
+                constraint: "(Rectifie avec : Si certains devenaient de véritables vedettes... / c'est grâce à...)",
+                solution: "Si certains devenaient de véritables vedettes populaires, c'est grâce à leur bravoure et leurs exploits répétés dans l'arène."
+            },
+            {
+                myth: "Tous les gladiateurs mal entraînés finissaient par l'emporter par pure chance.",
+                constraint: "(Rectifie avec : Si plusieurs recrues s'inclinaient rapidement... / c'est faute de...)",
+                solution: "Si plusieurs recrues s'inclinaient rapidement, c'est faute de maîtrise technique et de préparation physique."
+            },
+            {
+                myth: "La vie dans un ludi était un enfer de maltraitance et de sous-nutrition.",
+                constraint: "(Rectifie avec : Si les gladiateurs suivaient un régime strict... / c'est pour que...)",
+                solution: "Si les gladiateurs suivaient un régime adapté et recevaient d'excellents soins, c'est pour que leurs performances soient maximales."
+            },
+            {
+                myth: "Le pouce vers le bas signifiait systématiquement la mort immédiate du vaincu.",
+                constraint: "(Rectifie avec : Si cette idée est ancrée dans l'imaginaire... / c'est à cause de...)",
+                solution: "Si cette idée reçue du pouce vers le bas est ancrée aujourd'hui, c'est à cause de tableaux romantiques du XIXe siècle et du cinéma."
+            },
+            {
+                myth: "La seule récompense d'un gladiateur était de rester en vie un jour de plus.",
+                constraint: "(Rectifie avec : Si beaucoup cherchaient à accumuler les victoires... / c'est dans le but de...)",
+                solution: "Si beaucoup cherchaient à accumuler les victoires, c'est dans le but d'obtenir leur libération (le rudis) et d'immenses récompenses."
+            },
+            {
+                myth: "Les venationes étaient de simples duels entre gladiateurs ordinaires.",
+                constraint: "(Rectifie avec : Si l'on organisait des venationes... / c'est pour...)",
+                solution: "Si l'on organisait des venationes, c'est pour opposer des combattants à des bêtes exotiques et démontrer la puissance romaine."
+            },
+            {
+                myth: "Une fois le rudis obtenu, aucun gladiateur ne remettait les pieds dans l'arène.",
+                constraint: "(Rectifie avec : Si certains vétérans acceptaient de remonter sur le sable... / c'est du fait de...)",
+                solution: "Si certains vétérans acceptaient de remonter sur le sable, c'est du fait de l'attrait des sommes d'argent considérables offertes."
+            }
+        ];
+
+        let rumorIndex = 0;
+
+        function loadRumor() {
+            const data = rumorData[rumorIndex];
+            document.getElementById('rumor-index').innerText = rumorIndex + 1;
+            document.getElementById('rumor-myth-text').innerText = data.myth;
+            document.getElementById('rumor-constraint-text').innerText = data.constraint;
+            document.getElementById('rumor-solution-text').innerText = data.solution;
+            document.getElementById('rumor-user-input').value = '';
+
+            document.getElementById('rumor-solution-box').classList.add('hidden');
+            document.getElementById('rumor-reveal-btn').classList.remove('hidden');
+        }
+
+        function revealRumorSolution() {
+            document.getElementById('rumor-solution-box').classList.remove('hidden');
+            document.getElementById('rumor-reveal-btn').classList.add('hidden');
+        }
+
+        function scoreRumor(success) {
+            if (success) {
+                updateGlobalScore(10, "Excellente rectification ! La vérité historique est rétablie avec précision !", true);
+            } else {
+                updateGlobalScore(0, "Prends note de la correction officielle et poursuis ton effort !", false);
+            }
+
+            if (rumorIndex < rumorData.length - 1) {
+                rumorIndex++;
+                loadRumor();
+            } else {
+                updateGlobalScore(0, "Formidable ! Tu as démantelé tous les faux mythes !", true);
+                switchTab(6);
+            }
+        }
+
+        /* ==================== TAB 6: JOURNALISME LOGIC ==================== */
+        const journalismData = [
+            {
+                q: "« Pourquoi l'empereur consacrait-il autant de budget aux jeux de l'arène ? »",
+                prompt: "Réponds avec : « Si l'empereur... c'est afin de... »",
+                answer: "Si l'empereur consacrait autant de budget aux jeux, c'est afin de maintenir le contrôle politique et de s'assurer la ferveur populaire."
+            },
+            {
+                q: "« Comment expliquez-vous que des combattants survivaient à de multiples blessures ? »",
+                prompt: "Réponds avec : « Si les combattants survivaient... c'est grâce à... »",
+                answer: "Si les combattants survivaient à de multiples blessures, c'est grâce à la médecine spécialisée très avancée fournie par le ludi."
+            },
+            {
+                q: "« Pourquoi dispensait-on une formation médicale aussi poussée aux recrues ? »",
+                prompt: "Réponds avec : « Si le ludi investissait dans des médecins... c'est afin que... »",
+                answer: "Si le ludi investissait dans des médecins, c'est afin que les athlètes blessés puissent guérir rapidement."
+            },
+            {
+                q: "« Pourquoi certains combattants abandonnaient-ils au bout de quelques secondes ? »",
+                prompt: "Réponds avec : « Si certains abandonnaient si vite... c'est faute de... »",
+                answer: "Si certains abandonnaient si vite, c'est faute d'endurance ou d'expérience face à un combattant chevronné."
+            },
+            {
+                q: "« Dans quel but faisait-on s'affronter des armaturae différente ? »",
+                prompt: "Réponds avec : « Si l'on opposait des armatures différentes... c'est pour que... »",
+                answer: "Si l'on opposait des armatures différentes, c'est pour que le combat offre un contraste tactique imprévisible et captivant."
+            },
+            {
+                q: "« Pourquoi dit-on que les péplums modernes ont déformé la réalité historique ? »",
+                prompt: "Réponds avec : « Si le cinéma a propagé ces faux mythes... c'est à cause de... »",
+                answer: "Si le cinéma a propagé ces faux mythes, c'est à cause d'une vision romantique et spectaculaire héritée des peintures du XIXe siècle."
+            },
+            {
+                q: "« Qu'est-ce qui poussait un citoyen libre à s'engager dans un ludi ? »",
+                prompt: "Réponds avec : « Si des citoyens libres s'engageaient... c'est pour... »",
+                answer: "Si des citoyens libres s'engageaient comme volontaires, c'est pour effacer leurs dettes et acquérir une immense renommée."
+            },
+            {
+                q: "« Pourquoi les venationes faisaient-elles venir des fauves d'Afrique ? »",
+                prompt: "Réponds avec : « Si l'on faisait venir des bêtes exotiques... c'est sous prétexte de... »",
+                answer: "Si l'on faisait venir des bêtes exotiques, c'est sous prétexte de célébrer la domination absolue de l'Empire sur la terre entière."
+            },
+            {
+                q: "« Comment les gladiateurs parvenaient-ils à une telle maîtrise du combat ? »",
+                prompt: "Réponds avec : « Si les gladiateurs atteignaient un tel niveau... c'est à force de... »",
+                answer: "Si les gladiateurs atteignaient un tel niveau, c'est à force d'un entraînement quotidien répétitif et exigeant."
+            },
+            {
+                q: "« Quel était l'impact de ces spectacles sur la cohésion de l'Empire ? »",
+                prompt: "Réponds avec : « Si ces spectacles renforçaient l'unité romaine... alors... »",
+                answer: "Si ces spectacles renforçaient l'unité romaine, alors l'arène devenait le miroir symbolique de la puissance collective du peuple."
+            }
+        ];
+
+        let journalIndex = 0;
+
+        function loadJournalism() {
+            const data = journalismData[journalIndex];
+            document.getElementById('journal-q-num').innerText = journalIndex + 1;
+            document.getElementById('journal-question-text').innerText = data.q;
+            document.getElementById('journal-prompt-text').innerText = data.prompt;
+            document.getElementById('journal-answer-text').innerText = data.answer;
+
+            document.getElementById('journal-answer-box').classList.add('hidden');
+            document.getElementById('journal-reveal-btn').classList.remove('hidden');
+        }
+
+        function revealHistorianAnswer() {
+            document.getElementById('journal-answer-box').classList.remove('hidden');
+            document.getElementById('journal-reveal-btn').classList.add('hidden');
+        }
+
+        function scoreJournalism(success) {
+            if (success) {
+                updateGlobalScore(10, "Magnifique interview ! Tu t'exprimes comme un érudit romain !", true);
+            } else {
+                updateGlobalScore(0, "Consulte la réponse du maître et poursuis l'apprentissage !", false);
+            }
+
+            if (journalIndex < journalismData.length - 1) {
+                journalIndex++;
+                loadJournalism();
+            } else {
+                updateGlobalScore(0, "Tu as accompli l'intégralité du parcours des gladiateurs !", true);
+                openLeaderboardModal();
+            }
+        }
+
+        /* ==================== LEADERBOARD & LOCAL STORAGE ==================== */
+        function openLeaderboardModal() {
+            document.getElementById('final-modal-score').innerText = `${globalScore} PTS`;
+            document.getElementById('leaderboard-modal').classList.remove('hidden');
+            renderScoresTable();
+        }
+
+        function closeLeaderboardModal() {
+            document.getElementById('leaderboard-modal').classList.add('hidden');
+        }
+
+        function saveScore() {
+            const nameInput = document.getElementById('player-name-input').value.trim();
+            const playerName = nameInput || "Gladiateur Anonyme";
+
+            let scores = JSON.parse(localStorage.getItem('french_cedric_scores') || '[]');
+            scores.push({ name: playerName, score: globalScore, date: new Date().toLocaleDateString() });
+            scores.sort((a, b) => b.score - a.score);
+            scores = scores.slice(0, 10); // Keep top 10
+
+            localStorage.setItem('french_cedric_scores', JSON.stringify(scores));
+            renderScoresTable();
+            alert("Score enregistré avec succès au Panthéon Romaine !");
+        }
+
+        function renderScoresTable() {
+            const scores = JSON.parse(localStorage.getItem('french_cedric_scores') || '[]');
+            const container = document.getElementById('scores-table-container');
+            
+            if (scores.length === 0) {
+                container.innerHTML = `<div class="text-center text-sage py-2 italic">Aucun score enregistré pour l'instant.</div>`;
+                return;
+            }
+
+            container.innerHTML = scores.map((s, idx) => `
+                <div class="flex justify-between items-center py-1 border-b border-sage/20 last:border-0">
+                    <span class="font-bold text-navy">${idx + 1}. ${s.name}</span>
+                    <span class="font-mono text-terracotta font-bold">${s.score} PTS</span>
+                </div>
+            `).join('');
+        }
+
+        /* ==================== INITIALIZATION ==================== */
+        window.onload = function() {
+            // Initialize game sections
+            renderAssocCards();
+            renderQuizQuestion();
+            loadRumor();
+            loadJournalism();
+        };
+    </script>
+</body>
+</html>
